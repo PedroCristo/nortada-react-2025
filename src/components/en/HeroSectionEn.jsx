@@ -1,9 +1,12 @@
 import HeroSection from "../UI/HeroSection";
 import HeroSectionDataEn from "../../data/en/HeroSection";
 
+import MensagePopUp from "../UI/extras/MensagePopUp";
+
 function HeroSectionEn() {
   return (
     <div>
+      <MensagePopUp language="en" delay={3000} />
       {HeroSectionDataEn.map((item) => (
         <HeroSection
           key={item.id}
