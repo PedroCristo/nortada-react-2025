@@ -23,7 +23,7 @@ export const POPUP_MESSAGES = {
 
     specialNotice: {
         pt: {
-            label: "Restaurante Nortada",
+            label: "⋆꙳·❅*🎄*❆·꙳⋆",
             title: "Menu especial de Natal 🎅🏻🎄🎁",
             message: `Entrada: Camarões
             Prato principal: Bacalhau

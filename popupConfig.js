@@ -6,7 +6,7 @@ export const POPUP_CONFIG = {
     },
 
     specialNotice: {
-        enabled: true,
+        enabled: false,
         start: "2026-12-01",
         end: "2026-12-25",
     },
