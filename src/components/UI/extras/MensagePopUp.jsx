@@ -140,7 +140,7 @@ export default function MensagePopUp({ language = "pt", delay = 3000 }) {
         {config?.link === true && text.linkUrl && (
           <Link
             to={text.linkUrl}
-            className="holiday-link"
+            className="holiday-link holiday-button"
             onClick={() => setActiveNotice(null)}
           >
             {text.linkTitle}
