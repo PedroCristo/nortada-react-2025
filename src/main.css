@@ -795,8 +795,8 @@ section {
 
 .menu .menu-content::after {
   /* content: "......................................................................"
-    "...................................................................."
-    "...................................................................."; */
+  "...................................................................."
+  "...................................................................."; */
   position: absolute;
   left: 20px;
   right: 0;
@@ -854,6 +854,296 @@ section {
   width: 120px !important;
   font-size: 1rem !important;
 }
+
+/*******************************
+*     SPECIAL MENU PAGE        *
+*******************************/
+
+.special-menu-page {
+  background: #f7f4ed;
+  color: #263b38;
+  min-height: 100vh;
+  padding: 65px 20px;
+  font-family: inherit;
+}
+
+.special-menu-container {
+  max-width: 1050px;
+  margin: 0 auto;
+  background: #fffefa;
+  padding: 55px 65px;
+  border: 1px solid #e6dfd0;
+  box-shadow: 0 8px 35px rgba(0, 0, 0, 0.045);
+}
+
+.special-menu-header {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.special-menu-eyebrow {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 5px;
+  font-weight: 600;
+  color: #9c8050;
+  margin-bottom: 20px;
+}
+
+.special-menu-header h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(30px, 5vw, 46px);
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 0;
+  color: #263b38;
+}
+
+.special-menu-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin: 25px auto 20px;
+  max-width: 230px;
+  color: #b49355;
+}
+
+.special-menu-divider span:not(.special-menu-star) {
+  height: 1px;
+  background: #c8b58f;
+  flex: 1;
+}
+
+.special-menu-star {
+  font-size: 17px;
+}
+
+.special-menu-dates {
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: #987b4b;
+  font-weight: 600;
+}
+
+.special-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 55px;
+  row-gap: 42px;
+}
+
+.special-menu-section h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #987b4b;
+  padding-bottom: 12px;
+  margin: 0 0 16px;
+  border-bottom: 1px solid #e5ddcd;
+}
+
+.special-menu-items {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.special-menu-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 15px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.special-menu-item-name {
+  color: #394743;
+}
+
+.special-menu-price {
+  color: #263b38;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.special-menu-note {
+  margin: 15px 0 0;
+  color: #857c6c;
+  font-size: 12px;
+  line-height: 1.7;
+  font-style: italic;
+}
+
+.special-menu-new-year {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin: 60px 0;
+  padding: 30px 15px;
+  border-top: 1px solid #d8c8a9;
+  border-bottom: 1px solid #d8c8a9;
+  color: #a48750;
+}
+
+.special-menu-new-year h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(23px, 4vw, 32px);
+  font-weight: 400;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-align: center;
+  margin: 0;
+}
+
+.special-menu-new-year span {
+  font-size: 18px;
+}
+
+.special-menu-bottom-grid {
+  margin-bottom: 55px;
+}
+
+.special-menu-allergens {
+  border-top: 1px solid #e5ddcd;
+  padding-top: 25px;
+  margin-top: 15px;
+}
+
+.special-menu-contains {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.allergen-tag {
+  padding: 5px 12px;
+  border: 1px solid #c9b991;
+  color: #806b45;
+  border-radius: 2px;
+}
+
+.special-menu-allergens h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #263b38;
+  margin-bottom: 12px;
+}
+
+.special-menu-allergens p,
+.special-menu-legal p {
+  font-size: 11px;
+  line-height: 1.8;
+  color: #716e65;
+  margin-bottom: 10px;
+}
+
+.special-menu-legal {
+  border-top: 1px solid #e5ddcd;
+  margin-top: 25px;
+  padding-top: 20px;
+  text-align: center;
+}
+
+.special-menu-legal .special-menu-legal-title {
+  color: #263b38;
+  font-weight: 700;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+
+.special-menu-back {
+  text-align: left;
+  margin-bottom: 35px;
+}
+
+.special-menu-back a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #987b4b;
+  font-size: 13px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.special-menu-back a:hover {
+  color: #263b38;
+}
+
+.special-menu-back span {
+  font-size: 19px;
+  line-height: 1;
+}
+
+@media (max-width: 700px) {
+  .special-menu-back {
+    margin-bottom: 25px;
+  }
+}
+
+
+@media (max-width: 700px) {
+  .special-menu-page {
+    padding: 20px 10px;
+  }
+
+  .special-menu-container {
+    padding: 35px 22px;
+  }
+
+  .special-menu-header {
+    margin-bottom: 40px;
+  }
+
+  .special-menu-header h1 {
+    font-size: 29px;
+  }
+
+  .special-menu-dates {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+  }
+
+  .special-menu-grid {
+    grid-template-columns: 1fr;
+    row-gap: 35px;
+  }
+
+  .special-menu-section h2 {
+    font-size: 18px;
+  }
+
+  .special-menu-item {
+    font-size: 14px;
+  }
+
+  .special-menu-new-year {
+    margin: 40px 0;
+    gap: 12px;
+  }
+
+  .special-menu-new-year h2 {
+    font-size: 23px;
+    letter-spacing: 2px;
+  }
+}
+
 
 
 /*******************************
@@ -1451,6 +1741,10 @@ section {
   animation: holiday-fade 250ms ease-out;
 }
 
+.holiday-backdrop .title {
+  line-height: 2.8rem;
+}
+
 .holiday-card {
   position: relative;
   box-sizing: border-box;
@@ -1515,7 +1809,7 @@ section {
 }
 
 .holiday-footer {
-  margin: 14px 0 28px;
+  margin: 14px 0 0px;
   color: #64767b;
   font-size: 14px;
   line-height: 1.6;
@@ -1543,6 +1837,18 @@ section {
 .holiday-button:focus-visible {
   outline: 3px solid #c8913b;
   outline-offset: 3px;
+}
+
+.holiday-link {
+  display: inline-block;
+  margin: 15px 0;
+  color: #b38b45;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.holiday-link:hover {
+  color: #8c682e;
 }
 
 @keyframes holiday-fade {

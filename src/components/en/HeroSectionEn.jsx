@@ -16,6 +16,8 @@ function HeroSectionEn() {
           btn_menu={item.btn_menu}
           btn_booking_link={item.btn_booking_link}
           btn_booking={item.btn_booking}
+          btn_menu_special="Christmas Menu 🎅🏻"
+          btn_menu_link_special="/menu-especial-en"
         />
       ))}
     </div>

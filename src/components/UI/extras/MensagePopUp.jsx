@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { POPUP_CONFIG } from "../../../../popupConfig";
 import { POPUP_MESSAGES } from "../../../data/global/messages-popup";
 
@@ -31,7 +32,6 @@ export default function MensagePopUp({ language = "pt", delay = 3000 }) {
   useEffect(() => {
     const availableNotices = ["holiday", "specialNotice"];
 
-    // Find the first enabled notice within its configured dates.
     const notice = availableNotices.find((item) => shouldShowNotice(item));
 
     if (!notice) {
@@ -83,6 +83,8 @@ export default function MensagePopUp({ language = "pt", delay = 3000 }) {
     POPUP_MESSAGES[activeNotice]?.[language] ||
     POPUP_MESSAGES[activeNotice]?.pt;
 
+  const config = POPUP_CONFIG[activeNotice];
+
   if (!activeNotice || !text || !shouldShowNotice(activeNotice)) {
     return null;
   }
@@ -117,7 +119,13 @@ export default function MensagePopUp({ language = "pt", delay = 3000 }) {
 
         <p className="holiday-label">{text.label}</p>
 
-        <h2 id="holiday-title">{text.title}</h2>
+        <h2
+          id="holiday-title"
+          className="title"
+          style={{ whiteSpace: "pre-line" }}
+        >
+          {text.title}
+        </h2>
 
         <p
           id="holiday-message"
@@ -128,6 +136,16 @@ export default function MensagePopUp({ language = "pt", delay = 3000 }) {
         </p>
 
         <p className="holiday-footer">{text.footer}</p>
+
+        {config?.link === true && text.linkUrl && (
+          <Link
+            to={text.linkUrl}
+            className="holiday-link"
+            onClick={() => setActiveNotice(null)}
+          >
+            {text.linkTitle}
+          </Link>
+        )}
 
         <button
           type="button"

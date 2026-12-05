@@ -1,6 +1,7 @@
 import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
+import { POPUP_CONFIG } from "../../../popupConfig";
 
 function HeroSection({
   title,
@@ -9,6 +10,8 @@ function HeroSection({
   btn_menu,
   btn_booking_link,
   btn_booking,
+  btn_menu_link_special,
+  btn_menu_special,
 }) {
   const [offsetY, setOffsetY] = useState(0);
 
@@ -55,13 +58,22 @@ function HeroSection({
 
             <h2>{sub_title}</h2>
 
-            <div className="btns">
+            <div className="d-flex justify-content-center align-items-center flex-wrap gap-3 mt-4">
               <Link
                 to={btn_menu_link}
                 className="btn-menu animated fadeInUp scrollto"
               >
                 {btn_menu}
               </Link>
+
+              {POPUP_CONFIG.specialNotice.enabled && (
+                <Link
+                  to={btn_menu_link_special}
+                  className="btn-menu animated fadeInUp scrollto"
+                >
+                  {btn_menu_special}
+                </Link>
+              )}
 
               <a
                 href="tel:+351219291516"
