@@ -1376,7 +1376,7 @@ section {
   width: 85%;
 }
 
-.bi-x-lg {
+#ChristmasMessage .bi-x-lg {
   cursor: pointer;
   opacity: 1;
   position: absolute;
@@ -1384,7 +1384,7 @@ section {
   right: 25px;
 }
 
-.bi-x-lg:hover {
+#ChristmasMessage .bi-x-lg:hover {
   opacity: 0.8;
 }
 

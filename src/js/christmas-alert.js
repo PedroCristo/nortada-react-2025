@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 
 export function useChristmasMessage(christmasMessages = {}) {
   const {
-    christmasGreeting = "Desejamos a todos os nossos clientes e colaboradores um Feliz Natal e um próspero Ano Novo",
-    newYearGreeting = "Desejamos a todos os nossos clientes e colaboradores um próspero Ano Novo"
+    christmasGreeting = "Desejamos a todos os nossos clientes e colaboradores um Feliz Natal e um próspero Ano Novo de",
+    newYearGreeting = "Desejamos a todos os nossos clientes e colaboradores um próspero Ano Novo de"
   } = christmasMessages;
 
   const [message, setMessage] = useState("");
@@ -26,10 +26,10 @@ export function useChristmasMessage(christmasMessages = {}) {
 
     if (tm === 11 && tda >= 5) {
       // 5 December → 31 December
-      displayMessage = `${christmasGreeting} de ${currentYear + 1}`;
+      displayMessage = `${christmasGreeting} ${currentYear + 1}`;
     } else if (tm === 0 && tda >= 1 && tda <= 10) {
       // 1 January → 10 January
-      displayMessage = `${newYearGreeting} de ${currentYear}`;
+      displayMessage = `${newYearGreeting} ${currentYear}`;
     }
 
     if (displayMessage) {

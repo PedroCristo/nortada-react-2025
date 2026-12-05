@@ -1,29 +1,6 @@
 import { useEffect, useState } from "react";
-
-// false: never show.
-// true: show only within the dates below.
-const SHOW_HOLIDAY_NOTICE = false;
-
-const translations = {
-  pt: {
-    label: "Restaurante Nortada",
-    title: "Estamos de férias",
-    message:
-      "Estaremos encerrados de 16 de novembro a 2 de dezembro, inclusive.",
-    footer: "Voltamos no dia 3 de dezembro. Até breve!",
-    button: "Compreendido",
-    close: "Fechar aviso",
-  },
-  en: {
-    label: "Restaurant Nortada",
-    title: "A little holiday break",
-    message:
-      "We’ll be closed from 16 November to 2 December, inclusive.",
-    footer: "We reopen on 3 December. See you soon!",
-    button: "Got it",
-    close: "Close notice",
-  },
-};
+import { POPUP_CONFIG } from "../../../../popupConfig";
+import { POPUP_MESSAGES } from "../../../data/global/messages-popup";
 
 const dateFormatter = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Europe/Lisbon",
@@ -32,39 +9,51 @@ const dateFormatter = new Intl.DateTimeFormat("en-GB", {
   day: "2-digit",
 });
 
-function shouldShowHolidayNotice() {
-  if (SHOW_HOLIDAY_NOTICE == true) return false;
+function shouldShowNotice(notice) {
+  const config = POPUP_CONFIG[notice];
+
+  if (!config || config.enabled !== true) {
+    return false;
+  }
 
   const parts = dateFormatter.formatToParts(new Date());
 
-  const getPart = (type) =>
-    parts.find((part) => part.type === type).value;
+  const getPart = (type) => parts.find((part) => part.type === type).value;
 
   const today = `${getPart("year")}-${getPart("month")}-${getPart("day")}`;
 
-  return today >= "2026-11-16" && today <= "2026-12-02";
+  return today >= config.start && today <= config.end;
 }
 
-export default function MensagePopUp({
-  language = "pt",
-  delay = 3000,
-}) {
-  const [isOpen, setIsOpen] = useState(false);
-  const text = translations[language] || translations.pt;
+export default function MensagePopUp({ language = "pt", delay = 3000 }) {
+  const [activeNotice, setActiveNotice] = useState(null);
 
   useEffect(() => {
-    if (!shouldShowHolidayNotice()) {
-      setIsOpen(false);
+    const availableNotices = ["holiday", "specialNotice"];
+
+    // Find the first enabled notice within its configured dates.
+    const notice = availableNotices.find((item) => shouldShowNotice(item));
+
+    if (!notice) {
+      setActiveNotice(null);
       return;
     }
 
     const timer = setTimeout(() => {
-      setIsOpen(shouldShowHolidayNotice());
+      const currentNotice = availableNotices.find((item) =>
+        shouldShowNotice(item)
+      );
+
+      setActiveNotice(currentNotice || null);
     }, delay);
 
     const interval = setInterval(() => {
-      if (!shouldShowHolidayNotice()) {
-        setIsOpen(false);
+      const currentNotice = availableNotices.find((item) =>
+        shouldShowNotice(item)
+      );
+
+      if (!currentNotice) {
+        setActiveNotice(null);
       }
     }, 1000);
 
@@ -75,11 +64,11 @@ export default function MensagePopUp({
   }, [delay]);
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!activeNotice) return;
 
     const handleEscape = (event) => {
       if (event.key === "Escape") {
-        setIsOpen(false);
+        setActiveNotice(null);
       }
     };
 
@@ -88,17 +77,18 @@ export default function MensagePopUp({
     return () => {
       document.removeEventListener("keydown", handleEscape);
     };
-  }, [isOpen]);
+  }, [activeNotice]);
 
-  if (!isOpen || !shouldShowHolidayNotice()) {
+  const text =
+    POPUP_MESSAGES[activeNotice]?.[language] ||
+    POPUP_MESSAGES[activeNotice]?.pt;
+
+  if (!activeNotice || !text || !shouldShowNotice(activeNotice)) {
     return null;
   }
 
   return (
-    <div
-      className="holiday-backdrop"
-      onClick={() => setIsOpen(false)}
-    >
+    <div className="holiday-backdrop" onClick={() => setActiveNotice(null)}>
       <section
         className="holiday-card"
         role="dialog"
@@ -111,7 +101,7 @@ export default function MensagePopUp({
           type="button"
           className="holiday-close"
           aria-label={text.close}
-          onClick={() => setIsOpen(false)}
+          onClick={() => setActiveNotice(null)}
           autoFocus
         >
           ×
@@ -129,7 +119,11 @@ export default function MensagePopUp({
 
         <h2 id="holiday-title">{text.title}</h2>
 
-        <p id="holiday-message" className="holiday-message">
+        <p
+          id="holiday-message"
+          className="holiday-message"
+          style={{ whiteSpace: "pre-line" }}
+        >
           {text.message}
         </p>
 
@@ -138,7 +132,7 @@ export default function MensagePopUp({
         <button
           type="button"
           className="holiday-button"
-          onClick={() => setIsOpen(false)}
+          onClick={() => setActiveNotice(null)}
         >
           {text.button}
         </button>

@@ -101,11 +101,11 @@
     #banner p {
         padding: 0 25px;
     }
-    
+
     .title-brand {
         font-size: 1.9rem !important;
     }
-    
+
     .hero-bg {
         transform: translateY(0) !important;
         will-change: auto;
@@ -114,7 +114,7 @@
 
 /* Disable aos animation delay on mobile devices */
 @media only screen and (max-width: 768px) {
-    
+
     #topbar .container {
         width: 100%;
         max-width: 100% !important;
@@ -267,6 +267,12 @@
         width: 50% !important;
     }
 
+    #ChristmasMessage .bi-x-lg {
+        top: 70px;
+        right: 0px;
+
+    }
+
 }
 
 @media only screen and (max-width: 555px) {
@@ -306,7 +312,7 @@
     }
 
     #topbar .contact-info .bi-clock {
-      margin-left: 5px !important;
+        margin-left: 5px !important;
     }
 
     #hero .container {
@@ -437,4 +443,13 @@
     #menu h2 {
         font-size: 1.2rem;
     }
+
+    #ChristmasMessage h4 {
+        font-size: 18px !important;
+    }
+
+    #ChristmasMessage .bi-x-lg {
+        top: 60px;
+    }
+
 }

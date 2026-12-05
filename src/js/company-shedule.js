@@ -1,9 +1,6 @@
+
 import { useEffect, useState } from "react";
-
-const HOLIDAY_CLOSURE_ENABLED = true; // Set to true to enable holiday closure, false to disable.
-
-const HOLIDAY_START = "2026-11-16";
-const HOLIDAY_END = "2026-12-02"; // Inclusive
+import { POPUP_CONFIG } from "../../popupConfig";
 
 const portugalFormatter = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Europe/Lisbon",
@@ -34,6 +31,7 @@ export default function useCompanySchedule(
 
   useEffect(() => {
     const updateSchedule = () => {
+      // Get current date and time in Portugal.
       const parts = portugalFormatter.formatToParts(new Date());
 
       const getPart = (type) =>
@@ -44,12 +42,18 @@ export default function useCompanySchedule(
       const day = getPart("day");
 
       const today = `${year}-${month}-${day}`;
-      const time =
-        Number(getPart("hour")) + Number(getPart("minute")) / 60;
 
-      // Get the weekday for the current calendar date in Portugal.
+      const time =
+        Number(getPart("hour")) +
+        Number(getPart("minute")) / 60;
+
+      // Get weekday using the Portugal calendar date.
       const weekday = new Date(
-        Date.UTC(Number(year), Number(month) - 1, Number(day))
+        Date.UTC(
+          Number(year),
+          Number(month) - 1,
+          Number(day)
+        )
       ).getUTCDay();
 
       const closedMessage =
@@ -59,24 +63,28 @@ export default function useCompanySchedule(
       let color = "#CE3333";
       let isOpen = false;
 
-      const isHolidayClosure =
-        HOLIDAY_CLOSURE_ENABLED === true &&
-        today >= HOLIDAY_START &&
-        today <= HOLIDAY_END;
+      // Holiday closure configuration.
+      // Only POPUP_CONFIG.holiday is used here.
+      const holiday = POPUP_CONFIG.holiday;
 
-      // Holiday closure takes priority over the normal schedule.
+      const isHolidayClosure =
+        holiday?.enabled === true &&
+        today >= holiday.start &&
+        today <= holiday.end;
+
+      // Holiday closure takes priority over normal opening hours.
       if (isHolidayClosure) {
         message = closedMessage;
 
-      // Christmas Day: closed every year.
+        // Christmas Day: closed every year.
       } else if (month === "12" && day === "25") {
         message = closedMessage;
 
-      // Tuesday: closed.
+        // Tuesday: closed.
       } else if (weekday === 2) {
         message = tuesdayClosed || closedMessage;
 
-      // Monday: 12:00–15:00.
+        // Monday: 12:00–15:00.
       } else if (weekday === 1) {
         if (time >= 8 && time < 12) {
           message = openingSoon;
@@ -86,7 +94,7 @@ export default function useCompanySchedule(
           color = "#15EB07";
         }
 
-      // Wednesday–Sunday: 12:00–22:30.
+        // Wednesday–Sunday: 12:00–22:30.
       } else {
         if (time >= 8 && time < 12) {
           message = openingSoon;
@@ -97,15 +105,28 @@ export default function useCompanySchedule(
         }
       }
 
-      setSchedule({ isOpen, message, color });
+      setSchedule({
+        isOpen,
+        message,
+        color,
+      });
     };
 
+    // Run immediately.
     updateSchedule();
 
+    // Update every minute.
     const interval = setInterval(updateSchedule, 60_000);
 
     return () => clearInterval(interval);
-  }, [closed, tuesdayClosed, openingSoon, open, language]);
+
+  }, [
+    closed,
+    tuesdayClosed,
+    openingSoon,
+    open,
+    language,
+  ]);
 
   return schedule;
 }
