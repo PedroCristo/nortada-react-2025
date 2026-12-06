@@ -21,12 +21,13 @@ export const POPUP_MESSAGES = {
         },
     },
 
+
     specialNotice: {
         pt: {
             label: "",
-            title: "Menu de Natal\n",
+            title: "Menu de Época Festiva\n",
             message: `Gostaríamos de informar os nossos clientes que teremos um menu \
-                      especial de Natal disponível de 26 de dezembro a 3 de janeiro de 2027.`,
+                  especial disponível de 26 de dezembro a 3 de janeiro de 2027.`,
             footer: "",
             linkTitle: "Consultar Menu de Época Festiva",
             linkUrl: "/menu-especial",
@@ -35,14 +36,15 @@ export const POPUP_MESSAGES = {
         },
         en: {
             label: "",
-            title: "Special Christmas Menu\n ",
-            message: `We would like to inform our customers that a special Christmas menu\
-                     will be available from 26 December 2026 to 3 January 2027.`,
+            title: "Festive Season Menu\n",
+            message: `We would like to inform our customers that a special menu \
+                  will be available from 26 December 2026 to 3 January 2027.`,
             footer: "",
-            linkTitle: "View Festive Menu",
+            linkTitle: "View Festive Season Menu",
             linkUrl: "/menu-especial-en",
             button: "Got it",
             close: "Close notice",
         },
     },
+
 };

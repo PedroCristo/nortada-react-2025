@@ -59,10 +59,10 @@ const MENU = {
       {
         title: "Sobremesas",
         items: [
-          ["Doce Nortada", null],
-          ["Mousse de Chocolate", null],
-          ["Tarte de Maçã", null],
-          ["Leite Creme", null],
+          ["Doce Nortada", "6"],
+          ["Mousse de Chocolate", "6"],
+          ["Tarte de Maçã", "6"],
+          ["Leite Creme", "6"],
           ["Pudim Flan", "6"],
           ["Fruta (manga & abacaxi)", "5"],
           ["Gelados Único", "5"],
@@ -165,10 +165,10 @@ const MENU = {
       {
         title: "Desserts",
         items: [
-          ["Nortada Dessert", null],
-          ["Chocolate Mousse", null],
-          ["Apple Tart", null],
-          ["Portuguese Milk Pudding", null],
+          ["Nortada Dessert", "6"],
+          ["Chocolate Mousse", "6"],
+          ["Apple Tart", "6"],
+          ["Portuguese Milk Pudding", "6"],
           ["Flan Pudding", "6"],
           ["Fresh Fruit (mango & pineapple)", "5"],
           ["Único Ice Cream", "5"],
